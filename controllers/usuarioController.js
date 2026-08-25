@@ -1,7 +1,9 @@
+const usuarioService = require("../services/usuarioService");
+
 const listarUsuarios = (req, res) => {
-  res.json({
-    message: "Lista de usuários."
-  });
+  const usuarios = usuarioService.listarUsuarios();
+
+  res.json(usuarios);
 };
 
 module.exports = {
