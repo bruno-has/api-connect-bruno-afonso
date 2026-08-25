@@ -1,10 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
-router.get("/", (req, res) => {
-  res.json({
-    message: "Lista de usuários."
-  });
-});
+const usuarioController = require("../controllers/usuarioController");
+
+router.get("/", usuarioController.listarUsuarios);
 
 module.exports = router;
