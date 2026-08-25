@@ -1,16 +1,7 @@
-const usuarios = [
-  {
-    id: 1,
-    nome: "Ana"
-  },
-  {
-    id: 2,
-    nome: "Maria"
-  }
-]
+const usuarioRepository = require("../data/usuarioRepository");
 
 const listarUsuarios = () => {
-  return usuarios;
+  return usuarioRepository.listarUsuarios();
 }
 
 module.exports = {
