@@ -9,6 +9,34 @@ async function listarUsuarios() {
   return JSON.parse(usuarios);
 }
 
+async function buscarUsuarioPorEmail(email) {
+  const usuarios = await listarUsuarios();
+
+  const buscarUsuario = usuarios.find((usuario) => usuario.email === email);
+
+  return buscarUsuario;
+}
+
+async function criarUsuario(nome, email) {
+  const usuarios = await listarUsuarios();
+
+  const novoId = usuarios.length > 0 ? Math.max(...usuarios.map(usuario => usuario.id)) + 1 : 1;
+
+  const novoUsuario = {
+    id: novoId,
+    nome,
+    email
+  }
+
+  usuarios.push(novoUsuario);
+
+  await fs.writeFile(diretorio, JSON.stringify(usuarios, null, 2), "utf-8");
+
+  return novoUsuario;
+}
+
 module.exports = {
   listarUsuarios,
+  buscarUsuarioPorEmail,
+  criarUsuario,
 }

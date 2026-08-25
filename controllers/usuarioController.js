@@ -5,9 +5,20 @@ async function listarUsuarios(req, res, next) {
     const usuarios = await usuarioService.listarUsuarios();
 
     return res.status(200).json({
-      data: usuarios
+      data: usuarios,
     });
+  } catch (error) {
+    next(error);
+  }
+}
 
+async function criarUsuario(req, res, next) {
+  try {
+    const criar = await usuarioService.criarUsuario(req.nome, req.email);
+
+    return res.status(201).json({
+      data: criar,
+    });
   } catch (error) {
     next(error);
   }
@@ -15,4 +26,5 @@ async function listarUsuarios(req, res, next) {
 
 module.exports = {
   listarUsuarios,
-}
+  criarUsuario,
+};
