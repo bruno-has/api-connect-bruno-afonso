@@ -1,7 +1,7 @@
 const usuarioRepository = require("../data/usuarioRepository");
 
-const listarUsuarios = () => {
-  return usuarioRepository.listarUsuarios();
+async function listarUsuarios() {
+  return await usuarioRepository.listarUsuarios();
 }
 
 module.exports = {

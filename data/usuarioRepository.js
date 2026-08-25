@@ -1,13 +1,13 @@
-const fs = require("fs");
+const fs = require("fs/promises");
 const path = require("path");
 
 const diretorio = path.join(__dirname, "usuarios.json");
 
-const listarUsuarios = () => {
-  const dados = fs.readFileSync(diretorio, "utf-8");
+async function listarUsuarios() {
+  const usuarios = await fs.readFile(diretorio, "utf-8");
 
-  return JSON.parse(dados);
-};
+  return JSON.parse(usuarios);
+}
 
 module.exports = {
   listarUsuarios,
