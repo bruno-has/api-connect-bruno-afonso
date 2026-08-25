@@ -1,8 +1,9 @@
 const express = require("express");
+
 const app = express();
 
-const rotas = require("./routes/index");
-app.use(rotas);
+const usuarioRoute = require("./routes/usuarioRoute");
+app.use(usuarioRoute);
 
 const PORT = 3000;
 app.listen(PORT, () => {
