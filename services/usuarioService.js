@@ -71,9 +71,24 @@ async function atualizarParcialUsuario(dados) {
   }
 }
 
+async function removerUsuario(id) {
+  const usuario = await usuarioRepository.buscarUsuarioPorId(id);
+
+  if (!usuario) {
+    throw new NotFoundError("Usuário não encontrado.");
+  }
+
+  await usuarioRepository.removerUsuario(id);
+
+  return {
+    mensagem: "Usuário removido com sucesso.",
+  }
+}
+
 module.exports = {
   listarUsuarios,
   buscarUsuario,
   criarUsuario,
   atualizarParcialUsuario,
+  removerUsuario,
 }

@@ -24,4 +24,9 @@ router.patch("/:id",
   usuarioController.atualizarParcialUsuario
 );
 
+router.delete("/:id",
+  middleware.validarID,
+  usuarioController.removerUsuario
+);
+
 module.exports = router;

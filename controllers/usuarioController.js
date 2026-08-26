@@ -53,9 +53,23 @@ async function atualizarParcialUsuario(req, res, next) {
   }
 }
 
+async function removerUsuario(req, res, next) {
+  try {
+    const remover = await usuarioService.removerUsuario(req.id);
+
+    return res.status(200).json({
+      data: remover,
+    })
+
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   listarUsuarios,
   buscarUsuario,
   criarUsuario,
   atualizarParcialUsuario,
+  removerUsuario,
 };

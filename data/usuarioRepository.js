@@ -62,6 +62,14 @@ async function atualizarParcialUsuario(id, dados) {
   return usuarios[usuarioIndex];
 }
 
+async function removerUsuario(id) {
+  const usuarios = await listarUsuarios();
+  
+  const novaLista = usuarios.filter((usuario) => usuario.id !== id);
+
+  return await fs.writeFile(diretorio, JSON.stringify(novaLista, null, 2), "utf-8");
+}
+
 module.exports = {
   listarUsuarios,
   buscarUsuarioPorId,
@@ -69,4 +77,5 @@ module.exports = {
   buscarIndexUsuario,
   criarUsuario,
   atualizarParcialUsuario,
+  removerUsuario,
 }
