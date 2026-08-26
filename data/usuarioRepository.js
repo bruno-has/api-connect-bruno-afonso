@@ -9,6 +9,14 @@ async function listarUsuarios() {
   return JSON.parse(usuarios);
 }
 
+async function buscarUsuarioPorId(id) {
+  const usuarios = await listarUsuarios();
+
+  const buscarUsuario = usuarios.find((usuario) => usuario.id === id);
+
+  return buscarUsuario;
+}
+
 async function buscarUsuarioPorEmail(email) {
   const usuarios = await listarUsuarios();
 
@@ -37,6 +45,7 @@ async function criarUsuario(nome, email) {
 
 module.exports = {
   listarUsuarios,
+  buscarUsuarioPorId,
   buscarUsuarioPorEmail,
   criarUsuario,
 }

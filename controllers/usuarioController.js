@@ -12,6 +12,18 @@ async function listarUsuarios(req, res, next) {
   }
 }
 
+async function buscarUsuario(req, res, next) {
+  try {
+    const usuario = await usuarioService.buscarUsuario(req.id);
+
+    return res.status(200).json({
+      data: usuario,
+    })
+  } catch (error) {
+    next(error);
+  }
+}
+
 async function criarUsuario(req, res, next) {
   try {
     const criar = await usuarioService.criarUsuario(req.nome, req.email);
@@ -26,5 +38,6 @@ async function criarUsuario(req, res, next) {
 
 module.exports = {
   listarUsuarios,
+  buscarUsuario,
   criarUsuario,
 };

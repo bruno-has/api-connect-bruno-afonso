@@ -1,5 +1,17 @@
 const ValidationError = require("../errors/ValidationError");
 
+function validarID(req, res, next) {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id < 1) {
+    return next(new ValidationError("ID inválido."))
+  }
+
+  req.id = id;
+
+  next();
+}
+
 function validarNome(req, res, next) {
   const { nome } = req.body;
 
@@ -27,6 +39,7 @@ function validarEmail(req, res, next) {
 }
 
 module.exports = {
+  validarID,
   validarNome,
   validarEmail,
 }
