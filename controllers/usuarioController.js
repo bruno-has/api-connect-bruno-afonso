@@ -36,8 +36,26 @@ async function criarUsuario(req, res, next) {
   }
 }
 
+async function atualizarParcialUsuario(req, res, next) {
+  try {
+    const atualizar = await usuarioService.atualizarParcialUsuario({
+      id: req.id, 
+      nome: req.nome, 
+      email: req.email
+    });
+
+    return res.status(200).json({
+      data: atualizar,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   listarUsuarios,
   buscarUsuario,
   criarUsuario,
+  atualizarParcialUsuario,
 };

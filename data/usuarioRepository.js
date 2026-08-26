@@ -25,6 +25,14 @@ async function buscarUsuarioPorEmail(email) {
   return buscarUsuario;
 }
 
+async function buscarIndexUsuario(id) {
+  const usuarios = await listarUsuarios();
+
+  const indexUsuario = usuarios.findIndex((usuario) => usuario.id === id);
+
+  return indexUsuario;
+}
+
 async function criarUsuario(nome, email) {
   const usuarios = await listarUsuarios();
 
@@ -43,9 +51,22 @@ async function criarUsuario(nome, email) {
   return novoUsuario;
 }
 
+async function atualizarParcialUsuario(id, dados) {
+  const usuarios = await listarUsuarios();
+  const usuarioIndex = await buscarIndexUsuario(id);
+
+  usuarios[usuarioIndex] = {...usuarios[usuarioIndex], ...dados};
+
+  await fs.writeFile(diretorio, JSON.stringify(usuarios, null, 2), "utf-8");
+
+  return usuarios[usuarioIndex];
+}
+
 module.exports = {
   listarUsuarios,
   buscarUsuarioPorId,
   buscarUsuarioPorEmail,
+  buscarIndexUsuario,
   criarUsuario,
+  atualizarParcialUsuario,
 }

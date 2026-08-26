@@ -17,4 +17,11 @@ router.post("/",
   usuarioController.criarUsuario
 );
 
+router.patch("/:id",
+  middleware.validarID,
+  middleware.validarNome,
+  middleware.validarEmail,
+  usuarioController.atualizarParcialUsuario
+);
+
 module.exports = router;

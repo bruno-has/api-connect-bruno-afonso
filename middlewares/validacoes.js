@@ -15,6 +15,10 @@ function validarID(req, res, next) {
 function validarNome(req, res, next) {
   const { nome } = req.body;
 
+  if (nome === undefined) {
+    return next()
+  }
+
   if (typeof nome !== "string" || nome.trim() === "" || nome.trim().length < 3) {
     return next(new ValidationError ("Nome inválido."))
   }
@@ -26,6 +30,10 @@ function validarNome(req, res, next) {
 
 function validarEmail(req, res, next) {
   const { email } = req.body;
+
+  if (email === undefined) {
+    return next()
+  }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
